@@ -41,6 +41,15 @@
     unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
   }
 
+  /* === CJK FONT SUPPORT (Traditional Chinese) === */
+  @font-face {
+    font-family: 'Noto Sans TC';
+    src: local('Noto Sans TC'), local('Noto Sans CJK TC');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
   * {
     margin: 0;
     padding: 0;
@@ -53,13 +62,26 @@
   }
 
   body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'DM Sans', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
     font-size: 11px;
     line-height: 1.5;
     color: #1a1a2e;
     background: #ffffff;
     padding: 0;
     margin: 0;
+  }
+
+  /* === CJK-specific adjustments === */
+  :lang(zh-TW) body,
+  :lang(zh) body {
+    line-height: 1.7;
+    font-size: 11.5px;
+  }
+
+  :lang(zh-TW) .header h1,
+  :lang(zh) .header h1 {
+    font-family: 'Space Grotesk', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    letter-spacing: 0.02em;
   }
 
   .page {
@@ -108,6 +130,56 @@
 
   .contact-row .separator {
     color: #ccc;
+  }
+
+  /* === PHOTO (optional, common in TW/DACH resumes) === */
+  .header-with-photo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .header-photo {
+    width: 90px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #e2e2e2;
+    flex-shrink: 0;
+  }
+
+  .header-info {
+    flex: 1;
+  }
+
+  /* === AUTOBIOGRAPHY (台灣 104 自傳區塊) === */
+  .autobiography-text {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #2f2f2f;
+    text-align: justify;
+  }
+
+  /* === SALARY EXPECTATION === */
+  .salary-tag {
+    font-family: 'DM Sans', 'Noto Sans TC', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: hsl(270, 70%, 40%);
+    background: hsl(270, 40%, 96%);
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid hsl(270, 40%, 90%);
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  /* === TENURE FORMAT (年資: X年Y個月) === */
+  .tenure {
+    font-size: 10px;
+    color: #888;
+    margin-left: 6px;
   }
 
   /* === SECTIONS === */
@@ -353,7 +425,8 @@
 <div class="page">
 
   <!-- HEADER -->
-  <div class="header avoid-break">
+  <!-- Standard header (no photo) -->
+  <div class="header avoid-break" id="header-standard">
     <h1>{{NAME}}</h1>
     <div class="header-gradient"></div>
     <div class="contact-row">
@@ -366,6 +439,28 @@
       <span>{{LOCATION}}</span>
     </div>
   </div>
+
+  <!-- Header with photo (for TW/DACH markets — uncomment to use) -->
+  <!-- {{HEADER_WITH_PHOTO_START}}
+  <div class="header avoid-break">
+    <div class="header-with-photo">
+      <div class="header-info">
+        <h1>{{NAME}}</h1>
+        <div class="header-gradient"></div>
+        <div class="contact-row">
+          <span>{{EMAIL}}</span>
+          <span class="separator">|</span>
+          <a href="{{LINKEDIN_URL}}">{{LINKEDIN_DISPLAY}}</a>
+          <span class="separator">|</span>
+          <a href="{{PORTFOLIO_URL}}">{{PORTFOLIO_DISPLAY}}</a>
+          <span class="separator">|</span>
+          <span>{{LOCATION}}</span>
+        </div>
+      </div>
+      <img class="header-photo" src="{{PHOTO_URL}}" alt="{{NAME}}">
+    </div>
+  </div>
+  {{HEADER_WITH_PHOTO_END}} -->
 
   <!-- PROFESSIONAL SUMMARY -->
   <div class="section avoid-break">
@@ -410,6 +505,22 @@
     <div class="section-title">{{SECTION_SKILLS}}</div>
     {{SKILLS}}
   </div>
+
+  <!-- AUTOBIOGRAPHY (台灣 104 自傳區塊 — optional, uncomment to use) -->
+  <!-- {{AUTOBIOGRAPHY_START}}
+  <div class="section avoid-break">
+    <div class="section-title">{{SECTION_AUTOBIOGRAPHY}}</div>
+    <div class="autobiography-text">{{AUTOBIOGRAPHY}}</div>
+  </div>
+  {{AUTOBIOGRAPHY_END}} -->
+
+  <!-- SALARY EXPECTATION (optional, uncomment to use) -->
+  <!-- {{SALARY_START}}
+  <div class="section avoid-break">
+    <div class="section-title">{{SECTION_SALARY}}</div>
+    <div class="salary-tag">{{SALARY_RANGE}}</div>
+  </div>
+  {{SALARY_END}} -->
 
 </div>
 </body>

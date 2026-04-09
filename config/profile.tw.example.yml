@@ -1,0 +1,135 @@
+# Career-Ops 個人檔案設定（台灣市場版）
+# 複製此檔案為 config/profile.yml 並填入你的資料。
+# 這是你在所有模式中的個人資料單一來源。
+
+candidate:
+  full_name: "王小明"
+  email: "xiaoming@example.com"
+  phone: "+886-912-345-678"
+  location: "台北市, 台灣"
+  linkedin: "linkedin.com/in/xiaoming-wang"
+  portfolio_url: "https://xiaoming.dev"
+  github: "github.com/xiaoming"
+  # 104 個人頁面（選填）
+  job104_url: "https://www.104.com.tw/profile/xxx"
+  # CakeResume 個人頁面（選填）
+  cakeresume_url: "https://www.cakeresume.com/xiaoming"
+  # (選填) Canva 履歷設計 ID，用於 /career-ops pdf 生成視覺化履歷
+  # canva_resume_design_id: "DAxxxxxxxxx"
+
+# 語言與市場設定
+language:
+  # 使用台灣模式
+  modes_dir: modes/tw
+  # 履歷預設語言
+  cv_language: zh-TW
+  # JD 語言偵測後自動切換輸出語言
+  auto_detect: true
+
+target_roles:
+  # 你的北極星職缺 — 最佳化目標
+  primary:
+    - "資深 AI 工程師"
+    - "資深軟體工程師"
+  # 角色原型幫助評估系統評分契合度
+  archetypes:
+    - name: "AI/ML 工程師"
+      level: "資深/Staff"
+      fit: "primary"        # primary = 理想職缺, secondary = 良好契合, adjacent = 挑戰延伸
+    - name: "後端工程師"
+      level: "資深"
+      fit: "secondary"
+    - name: "技術主管"
+      level: "中高階"
+      fit: "adjacent"
+
+narrative:
+  # 你的專業標題（1 行）
+  headline: "具備 AI 產品化經驗的資深軟體工程師"
+  # 你的獨特故事 — 什麼讓你與眾不同
+  exit_story: "從零建立 AI 產品線，從 PoC 到上線服務百萬用戶。"
+  # 你的 Top 3-5 超能力
+  superpowers:
+    - "端到端 ML 系統建構"
+    - "快速原型開發（從想法到上線 2 週）"
+    - "跨部門溝通與專案推動"
+  # 佐證資料 — 專案、文章、案例研究，附可量化影響
+  proof_points:
+    - name: "AI 推薦系統"
+      url: "https://xiaoming.dev/recommender"
+      hero_metric: "提升轉換率 35%"
+    - name: "開源工具"
+      url: "https://github.com/xiaoming/tool"
+      hero_metric: "GitHub 1.5K+ stars"
+
+compensation:
+  # 你的目標薪資範圍
+  target_range: "NT$80,000-120,000/月"
+  currency: "NTD"
+  # 保障年薪月數期望
+  guaranteed_months: 14
+  # 底線
+  minimum: "NT$70,000/月"
+  # 期望年薪結構說明
+  structure_notes: "月薪 × 14 個月 + 績效獎金 + 分紅"
+  # 地點彈性
+  location_flexibility: "偏好遠端，每週 1-2 天到辦公室可接受"
+
+location:
+  country: "台灣"
+  city: "台北"
+  timezone: "Asia/Taipei (UTC+8)"
+  # 工作地點偏好
+  preferred_areas:
+    - "台北市（捷運沿線）"
+    - "內湖科技園區"
+    - "南港軟體園區"
+  # 可接受的通勤範圍
+  max_commute: "單程 45 分鐘內"
+  # 對新竹的接受度（許多半導體/科技公司在竹科）
+  hsinchu_acceptable: false
+  # 遠端工作偏好
+  remote_preference: "混合（每週 2-3 天遠端）"
+
+# 台灣特有職稱對照
+# 幫助系統理解中英文職稱的對應關係
+title_mapping:
+  "PM": "產品經理"
+  "PjM": "專案經理"
+  "SDE": "軟體工程師"
+  "SRE": "網站可靠性工程師"
+  "BE": "後端工程師"
+  "FE": "前端工程師"
+  "FS": "全端工程師"
+  "DE": "資料工程師"
+  "DS": "資料科學家"
+  "MLE": "機器學習工程師"
+  "EM": "工程經理"
+  "TL": "技術主管"
+  "SA": "解決方案架構師"
+  "QA": "品質保證工程師"
+
+# 台灣特有的福利關注點
+# 評估職缺時會特別檢查這些項目
+benefits_checklist:
+  must_have:
+    - "勞健保（依實際薪資投保）"
+    - "勞退 6% 提撥"
+    - "特休（優於勞基法）"
+    - "加班費或補休制度"
+  nice_to_have:
+    - "年終獎金（保障 2 個月以上）"
+    - "員工分紅/認股"
+    - "三節獎金"
+    - "團體保險"
+    - "教育訓練補助"
+    - "彈性工時"
+    - "遠端工作"
+    - "免費午餐/零食"
+    - "員工旅遊"
+    - "生日假"
+    - "健康檢查"
+  deal_breakers:
+    - "責任制但無加班費"
+    - "勞健保未依實際薪資投保"
+    - "試用期超過 3 個月"

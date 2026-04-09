@@ -199,6 +199,17 @@ Default modes are in `modes/` (English). Additional language-specific modes are 
 
 **When NOT to:** If the user applies to English-language roles, even at French or German companies, use the default English modes.
 
+- **Traditional Chinese / Taiwan market (繁體中文 / 台灣市場):** `modes/tw/` — native Traditional Chinese translations with Taiwan-specific vocabulary and labor market rules. Includes `_shared.md` (台灣市場共用設定：月薪制、勞健保、勞退、特休、責任制、104/CakeResume 格式、台灣職場術語), `oferta.md` (職缺評估，A-F 評分加權台灣維度), `apply.md` (投遞助手，支援 104、1111、CakeResume、Yourator), `pipeline.md` (管線管理), `interview-prep.md` (面試準備，台灣科技業面試流程、行為面試問題、月薪制薪資談判).
+
+**When to use Taiwan/Chinese modes (何時使用台灣模式):** If the user is targeting the Taiwan job market, lives in Taiwan, or asks for Traditional Chinese output. Either:
+1. User says "use Taiwan modes" or "用台灣模式" → read from `modes/tw/` instead of `modes/`
+2. User sets `language.modes_dir: modes/tw` in `config/profile.yml` → always use Taiwan modes
+3. You detect a Traditional Chinese JD (繁體中文職缺描述) → suggest switching to Taiwan modes
+
+**When NOT to:** If the user applies to English-language roles at foreign companies in Taiwan (e.g., Google Taiwan posting in English), use the default English modes. If a Taiwan company posts in English, still consider using `modes/tw/_shared.md` for comp research and market context, but generate CV/answers in English.
+
+**Taiwan profile template:** `config/profile.tw.example.yml` provides a ready-to-use profile template with NTD salary ranges, Taiwan benefit checklist, local job title mappings, and preferred work areas.
+
 ### Skill Modes
 
 | If the user... | Mode |

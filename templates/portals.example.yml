@@ -752,3 +752,206 @@ tracked_companies:
     scan_query: 'site:jobs.ashbyhq.com/workos "Solutions Engineer" OR "Developer Success" OR "Engineer"'
     notes: "Developer tools and enterprise-ready auth/platform APIs."
     enabled: true
+
+  # -- 台灣求職平台 (Taiwan Job Portals) --
+
+  # -- 台灣主要求職平台搜尋 --
+  # 注意：104 和 1111 需要 Playwright 擷取，不支援簡單的 API 查詢
+
+  # -- 台灣 AI/科技公司 --
+
+  - name: Appier (沛星互動)
+    careers_url: https://www.appier.com/zh-tw/careers
+    scan_method: websearch
+    scan_query: '"appier" careers "engineer" OR "AI" OR "機器學習" OR "工程師" site:www.appier.com'
+    notes: "台北。AI SaaS 獨角獸，上市公司 (TSE:4180)。ML/AI 工程師、資料科學家。"
+    enabled: true
+
+  - name: Gogolook (走著瞧)
+    careers_url: https://www.gogolook.com/careers
+    scan_method: websearch
+    scan_query: '"gogolook" careers "engineer" OR "AI" OR "工程師" site:www.gogolook.com OR site:www.cakeresume.com'
+    notes: "台北。Whoscall 開發商，AI 防詐。"
+    enabled: true
+
+  - name: FunNow
+    careers_url: https://www.cakeresume.com/companies/funnow/jobs
+    scan_method: websearch
+    scan_query: '"funnow" "engineer" OR "工程師" site:www.cakeresume.com'
+    notes: "台北。即時預訂平台，AI 推薦系統。"
+    enabled: true
+
+  - name: Dcard
+    careers_url: https://about.dcard.tw/careers
+    scan_method: websearch
+    scan_query: '"dcard" careers "engineer" OR "工程師" OR "AI" site:about.dcard.tw OR site:www.cakeresume.com'
+    notes: "台北。台灣最大社群平台，ML/推薦系統。"
+    enabled: true
+
+  - name: 17LIVE
+    careers_url: https://17.live/careers
+    scan_method: websearch
+    scan_query: '"17live" OR "17LIVE" careers "engineer" OR "AI" OR "工程師"'
+    notes: "台北。直播平台，AI/ML 工程。"
+    enabled: true
+
+  - name: KKCompany (KKBOX)
+    careers_url: https://www.kkcompany.com/career
+    scan_method: websearch
+    scan_query: '"kkcompany" OR "kkbox" careers "engineer" OR "AI" OR "工程師" site:www.kkcompany.com'
+    notes: "台北。音樂串流/企業 AI 平台。ML 推薦、NLP。"
+    enabled: true
+
+  - name: LINE Taiwan
+    careers_url: https://careers.linecorp.com/jobs?co=Taiwan
+    scan_method: websearch
+    scan_query: 'site:careers.linecorp.com "Taiwan" "engineer" OR "AI" OR "ML"'
+    notes: "台北。通訊平台台灣據點，AI/ML/Data 團隊。"
+    enabled: true
+
+  - name: Trend Micro (趨勢科技)
+    careers_url: https://careers.trendmicro.com
+    scan_method: websearch
+    scan_query: 'site:careers.trendmicro.com "Taiwan" OR "Taipei" "AI" OR "ML" OR "engineer"'
+    notes: "台北。資安大廠，AI 威脅偵測。"
+    enabled: true
+
+  - name: MediaTek (聯發科)
+    careers_url: https://careers.mediatek.com
+    scan_method: websearch
+    scan_query: 'site:careers.mediatek.com "AI" OR "ML" OR "software engineer" "Taiwan"'
+    notes: "新竹。全球前五 IC 設計，AI/ML 晶片與軟體。"
+    enabled: true
+
+  - name: TSMC (台積電)
+    careers_url: https://careers.tsmc.com
+    scan_method: websearch
+    scan_query: 'site:careers.tsmc.com "AI" OR "ML" OR "software" OR "data"'
+    notes: "新竹/台南。全球最大晶圓代工，AI/軟體部門持續擴編。"
+    enabled: true
+
+  - name: PicCollage (拼貼趣)
+    careers_url: https://www.cakeresume.com/companies/piccollage/jobs
+    scan_method: websearch
+    scan_query: '"piccollage" "engineer" OR "AI" OR "工程師" site:www.cakeresume.com'
+    notes: "台北。圖片編輯 App，AI/ML 影像處理。"
+    enabled: true
+
+  - name: iKala
+    careers_url: https://ikala.ai/careers/
+    scan_method: websearch
+    scan_query: '"ikala" careers "AI" OR "engineer" OR "工程師" site:ikala.ai'
+    notes: "台北。AI SaaS，自然語言處理、電商 AI。"
+    enabled: true
+
+  - name: Umbo CV (盾心科技)
+    careers_url: https://www.umbocv.ai/careers
+    scan_method: websearch
+    scan_query: '"umbo" OR "盾心" careers "AI" OR "engineer" OR "computer vision"'
+    notes: "台北。AI 影像辨識/安防。"
+    enabled: true
+
+  - name: Viscovery (創意引晴)
+    careers_url: https://www.viscovery.com/careers
+    scan_method: websearch
+    scan_query: '"viscovery" careers "AI" OR "engineer" OR "ML"'
+    notes: "台北。AI 影像辨識技術。"
+    enabled: true
+
+  - name: CoolBitX (庫幣科技)
+    careers_url: https://www.cakeresume.com/companies/coolbitx/jobs
+    scan_method: websearch
+    scan_query: '"coolbitx" "engineer" OR "工程師" site:www.cakeresume.com'
+    notes: "台北。區塊鏈/Fintech。"
+    enabled: true
+
+  - name: Kronos Research
+    careers_url: https://www.kronosresearch.com/careers
+    scan_method: websearch
+    scan_query: '"kronos research" careers "engineer" OR "quantitative" OR "AI"'
+    notes: "台北。量化交易，AI/ML 策略開發。高薪。"
+    enabled: true
+
+  - name: Synology (群暉科技)
+    careers_url: https://www.synology.com/zh-tw/company/career
+    scan_method: websearch
+    scan_query: 'site:synology.com career "AI" OR "ML" OR "software engineer" "Taiwan"'
+    notes: "台北/新北。NAS/雲端儲存大廠，AI 應用。"
+    enabled: true
+
+  # -- 台灣外商科技 --
+
+  - name: Google Taiwan
+    careers_url: https://www.google.com/about/careers/applications/jobs/results/?location=Taiwan
+    scan_method: websearch
+    scan_query: 'site:google.com/about/careers "Taiwan" "AI" OR "ML" OR "software engineer"'
+    notes: "台北。Google 硬體與 AI 研發中心。"
+    enabled: true
+
+  - name: Microsoft Taiwan
+    careers_url: https://careers.microsoft.com/v2/global/en/search?l=en_us&lc=Taiwan
+    scan_method: websearch
+    scan_query: 'site:careers.microsoft.com "Taiwan" "AI" OR "ML" OR "software engineer"'
+    notes: "台北。Azure AI、研發中心。"
+    enabled: true
+
+  - name: Amazon / AWS Taiwan
+    careers_url: https://www.amazon.jobs/en/locations/taipei-taiwan
+    scan_method: websearch
+    scan_query: 'site:amazon.jobs "Taiwan" OR "Taipei" "AI" OR "ML" OR "software"'
+    notes: "台北。AWS 雲端與 AI 服務。"
+    enabled: true
+
+  - name: NVIDIA Taiwan
+    careers_url: https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite?locationCountry=158d0e7be4814bf3a7e2cb5cd51834e2
+    scan_method: websearch
+    scan_query: 'site:nvidia.wd5.myworkdayjobs.com "Taiwan" "AI" OR "deep learning" OR "engineer"'
+    notes: "台北/新竹。GPU/AI 晶片龍頭。"
+    enabled: true
+
+# -- 台灣求職平台搜尋 (Taiwan Portal Searches) --
+
+  # -- 104 人力銀行 --
+  - name: 104 — AI 工程師
+    query: 'site:www.104.com.tw/job "AI" OR "機器學習" OR "深度學習" "工程師"'
+    enabled: true
+
+  - name: 104 — 軟體工程師
+    query: 'site:www.104.com.tw/job "軟體工程師" OR "Software Engineer" "AI" OR "Python"'
+    enabled: true
+
+  - name: 104 — 資料科學
+    query: 'site:www.104.com.tw/job "資料科學" OR "Data Scientist" OR "資料工程師"'
+    enabled: true
+
+  # -- CakeResume --
+  - name: CakeResume — AI/ML
+    query: 'site:www.cakeresume.com/jobs "AI" OR "Machine Learning" OR "機器學習" "engineer" OR "工程師"'
+    enabled: true
+
+  - name: CakeResume — Backend
+    query: 'site:www.cakeresume.com/jobs "Backend" OR "後端" "engineer" OR "工程師" "Python" OR "Go" OR "Node"'
+    enabled: true
+
+  # -- Yourator --
+  - name: Yourator — AI/ML
+    query: 'site:www.yourator.co/jobs "AI" OR "ML" OR "機器學習" "工程師" OR "engineer"'
+    enabled: true
+
+  - name: Yourator — 軟體工程
+    query: 'site:www.yourator.co/jobs "軟體" OR "software" "工程師" OR "engineer"'
+    enabled: true
+
+  # -- 1111 人力銀行 --
+  - name: 1111 — AI/科技
+    query: 'site:www.1111.com.tw/job "AI" OR "人工智慧" OR "機器學習" "工程師"'
+    enabled: true
+
+  # -- LinkedIn Taiwan --
+  - name: LinkedIn — Taiwan AI
+    query: 'site:linkedin.com/jobs "Taiwan" OR "Taipei" "AI Engineer" OR "ML Engineer" OR "Data Scientist"'
+    enabled: true
+
+  - name: LinkedIn — Taiwan Software
+    query: 'site:linkedin.com/jobs "Taiwan" OR "Taipei" "Software Engineer" OR "Backend Engineer" "senior" OR "staff"'
+    enabled: true
