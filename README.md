@@ -1,270 +1,208 @@
-# Career-Ops
+# Career-Ops Taiwan 🇹🇼
 
-[English](README.md) | [Español](README.es.md)
+> AI 驅動的求職系統，為台灣求職市場在地化
 
-<p align="center">
-  <a href="https://x.com/santifer"><img src="docs/hero-banner.jpg" alt="Career-Ops — Multi-Agent Job Search System" width="800"></a>
-</p>
+[![Career-Ops](https://img.shields.io/badge/Claude_Code-000?style=flat&logo=anthropic&logoColor=white)](https://claude.ai/code)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-<p align="center">
-  <em>I spent months applying to jobs the hard way. So I engineered the system I wish I had.</em><br>
-  Companies use AI to filter candidates. <strong>I gave candidates AI to <em>choose</em> companies.</strong><br>
-  <em>Now it's open source.</em>
-</p>
+**Career-Ops** 是由 [santifer](https://github.com/santifer) 開發的開源 AI 求職工具。本專案是其 **台灣在地化版本**，支援繁體中文、台灣求職平台（104、1111、CakeResume、Yourator）、台灣履歷格式（月薪制、附照片、104 欄位），以及台灣科技業面試準備。
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Claude_Code-000?style=flat&logo=anthropic&logoColor=white" alt="Claude Code">
-  <img src="https://img.shields.io/badge/OpenCode-111827?style=flat&logo=terminal&logoColor=white" alt="OpenCode">
-  <img src="https://img.shields.io/badge/Codex_(soon)-6B7280?style=flat&logo=openai&logoColor=white" alt="Codex">
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat&logo=go&logoColor=white" alt="Go">
-  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white" alt="Playwright">
-  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT">
-  <a href="https://discord.gg/8pRpHETxa4"><img src="https://img.shields.io/badge/Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord"></a>
-  <br>
-  <img src="https://img.shields.io/badge/EN-blue?style=flat" alt="EN">
-  <img src="https://img.shields.io/badge/ES-red?style=flat" alt="ES">
-  <img src="https://img.shields.io/badge/DE-grey?style=flat" alt="DE">
-  <img src="https://img.shields.io/badge/FR-blue?style=flat" alt="FR">
-  <img src="https://img.shields.io/badge/PT--BR-green?style=flat" alt="PT-BR">
-</p>
+> ⚠️ **注意：** 這是一個 Fork + 本地化修改版。原始專案：[santifer/career-ops](https://github.com/santifer/career-ops)
 
 ---
 
-<p align="center">
-  <img src="docs/demo.gif" alt="Career-Ops Demo" width="800">
-</p>
+## ✨ 台灣版新增功能
 
-<p align="center"><strong>740+ job listings evaluated · 100+ personalized CVs · 1 dream role landed</strong></p>
+### 🇹🇼 繁體中文語言模式 (`modes/tw/`)
+- **`_shared.md`** — 台灣求職語境的共用設定（中文 JD 解析、月薪制、台灣職場術語）
+- **`oferta.md`** — 職缺評估模式（A-F 評分，台灣版維度：公司規模、產業前景、薪資競爭力、WLB、升遷空間...）
+- **`apply.md`** — 投遞助手（支援 104、1111、CakeResume、LinkedIn Taiwan 流程）
+- **`pipeline.md`** — 候選管線管理（中文狀態：已評估、已投遞、面試中、已錄取...）
+- **`interview-prep.md`** — 台灣面試準備（筆試→技術面→主管面→HR面、薪資談判、台灣職場文化）
 
-<p align="center"><a href="https://discord.gg/8pRpHETxa4"><img src="https://img.shields.io/badge/Join_the_community-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a></p>
+### 📋 台灣履歷模板
+- 繁體中文排版
+- 照片欄位（台灣慣例）
+- 104 人力銀行常見欄位（自傳、專長、工作經歷、學歷、證照）
+- 薪資格式：NT$60,000-80,000/月
+- 年資格式：「X年Y個月」
 
-## What Is This
+### 🔍 台灣職缺來源
+- **104 人力銀行** — 搜尋 URL 模式
+- **1111 人力銀行** — 搜尋 URL 模式
+- **CakeResume** — 新創/科技職缺
+- **Yourator（你的面試）** — 新創圈職缺
+- **LinkedIn Taiwan** — 外商職缺
+- 台灣 AI/科技公司（Appier、Gogolook、FunNow、KKCompany、LINE TW、趨勢科技、聯發科、台積電...）
+- 外商台灣據點（Google、Microsoft、Amazon、NVIDIA）
 
-Career-Ops turns any AI coding CLI into a full job search command center. Instead of manually tracking applications in a spreadsheet, you get an AI-powered pipeline that:
+### ⚙️ 台灣專用設定 (`config/profile.tw.example.yml`)
+- 語言：zh-TW
+- 薪資單位：NTD/月
+- 常見職稱對照（PM = 產品經理、SDE = 軟體工程師...）
+- 台灣福利關注（加班費、特休、勞健保、分紅、股票期貨）
 
-- **Evaluates offers** with a structured A-F scoring system (10 weighted dimensions)
-- **Generates tailored PDFs** -- ATS-optimized CVs customized per job description
-- **Scans portals** automatically (Greenhouse, Ashby, Lever, company pages)
-- **Processes in batch** -- evaluate 10+ offers in parallel with sub-agents
-- **Tracks everything** in a single source of truth with integrity checks
+---
 
-> **Important: This is NOT a spray-and-pray tool.** Career-ops is a filter -- it helps you find the few offers worth your time out of hundreds. The system strongly recommends against applying to anything scoring below 4.0/5. Your time is valuable, and so is the recruiter's. Always review before submitting.
+## 🚀 快速開始
 
-Career-ops is agentic: Claude Code navigates career pages with Playwright, evaluates fit by reasoning about your CV vs the job description (not keyword matching), and adapts your resume per listing.
+### 前置需求
 
-> **Heads up: the first evaluations won't be great.** The system doesn't know you yet. Feed it context -- your CV, your career story, your proof points, your preferences, what you're good at, what you want to avoid. The more you nurture it, the better it gets. Think of it as onboarding a new recruiter: the first week they need to learn about you, then they become invaluable.
+1. **Node.js** 18+
+2. **Claude Code** CLI（[安裝方式](https://docs.anthropic.com/en/docs/claude-code)）
+3. **Playwright**（用於 PDF 產生和職缺掃描）
 
-Built by someone who used it to evaluate 740+ job offers, generate 100+ tailored CVs, and land a Head of Applied AI role. [Read the full case study](https://santifer.io/career-ops-system).
-
-## Features
-
-| Feature | Description |
-|---------|-------------|
-| **Auto-Pipeline** | Paste a URL, get a full evaluation + PDF + tracker entry |
-| **6-Block Evaluation** | Role summary, CV match, level strategy, comp research, personalization, interview prep (STAR+R) |
-| **Interview Story Bank** | Accumulates STAR+Reflection stories across evaluations -- 5-10 master stories that answer any behavioral question |
-| **Negotiation Scripts** | Salary negotiation frameworks, geographic discount pushback, competing offer leverage |
-| **ATS PDF Generation** | Keyword-injected CVs with Space Grotesk + DM Sans design |
-| **Portal Scanner** | 45+ companies pre-configured (Anthropic, OpenAI, ElevenLabs, Retool, n8n...) + custom queries across Ashby, Greenhouse, Lever, Wellfound |
-| **Batch Processing** | Parallel evaluation with `claude -p` workers |
-| **Dashboard TUI** | Terminal UI to browse, filter, and sort your pipeline |
-| **Human-in-the-Loop** | AI evaluates and recommends, you decide and act. The system never submits an application -- you always have the final call |
-| **Pipeline Integrity** | Automated merge, dedup, status normalization, health checks |
-
-## Quick Start
-
-```bash
-# 1. Clone and install
-git clone https://github.com/santifer/career-ops.git
-cd career-ops && npm install
-npx playwright install chromium   # Required for PDF generation
-
-# 2. Check setup
-npm run doctor                     # Validates all prerequisites
-
-# 3. Configure
-cp config/profile.example.yml config/profile.yml  # Edit with your details
-cp templates/portals.example.yml portals.yml       # Customize companies
-
-# 4. Add your CV
-# Create cv.md in the project root with your CV in markdown
-
-# 5. Personalize with Claude
-claude   # Open Claude Code in this directory
-
-# Then ask Claude to adapt the system to you:
-# "Change the archetypes to backend engineering roles"
-# "Translate the modes to English"
-# "Add these 5 companies to portals.yml"
-# "Update my profile with this CV I'm pasting"
-
-# 6. Start using
-# Paste a job URL or run /career-ops
-```
-
-> **The system is designed to be customized by Claude itself.** Modes, archetypes, scoring weights, negotiation scripts -- just ask Claude to change them. It reads the same files it uses, so it knows exactly what to edit.
-
-See [docs/SETUP.md](docs/SETUP.md) for the full setup guide.
-
-## Usage
-
-Career-ops is a single slash command with multiple modes:
-
-```
-/career-ops                → Show all available commands
-/career-ops {paste a JD}   → Full auto-pipeline (evaluate + PDF + tracker)
-/career-ops scan           → Scan portals for new offers
-/career-ops pdf            → Generate ATS-optimized CV
-/career-ops batch          → Batch evaluate multiple offers
-/career-ops tracker        → View application status
-/career-ops apply          → Fill application forms with AI
-/career-ops pipeline       → Process pending URLs
-/career-ops contacto       → LinkedIn outreach message
-/career-ops deep           → Deep company research
-/career-ops training       → Evaluate a course/cert
-/career-ops project        → Evaluate a portfolio project
-```
-
-Or just paste a job URL or description directly -- career-ops auto-detects it and runs the full pipeline.
-
-## How It Works
-
-```
-You paste a job URL or description
-        │
-        ▼
-┌──────────────────┐
-│  Archetype       │  Classifies: LLMOps / Agentic / PM / SA / FDE / Transformation
-│  Detection       │
-└────────┬─────────┘
-         │
-┌────────▼─────────┐
-│  A-F Evaluation  │  Match, gaps, comp research, STAR stories
-│  (reads cv.md)   │
-└────────┬─────────┘
-         │
-    ┌────┼────┐
-    ▼    ▼    ▼
- Report  PDF  Tracker
-  .md   .pdf   .tsv
-```
-
-## Pre-configured Portals
-
-The scanner comes with **45+ companies** ready to scan and **19 search queries** across major job boards. Copy `templates/portals.example.yml` to `portals.yml` and add your own:
-
-**AI Labs:** Anthropic, OpenAI, Mistral, Cohere, LangChain, Pinecone
-**Voice AI:** ElevenLabs, PolyAI, Parloa, Hume AI, Deepgram, Vapi, Bland AI
-**AI Platforms:** Retool, Airtable, Vercel, Temporal, Glean, Arize AI
-**Contact Center:** Ada, LivePerson, Sierra, Decagon, Talkdesk, Genesys
-**Enterprise:** Salesforce, Twilio, Gong, Dialpad
-**LLMOps:** Langfuse, Weights & Biases, Lindy, Cognigy, Speechmatics
-**Automation:** n8n, Zapier, Make.com
-**European:** Factorial, Attio, Tinybird, Clarity AI, Travelperk
-
-**Job boards searched:** Ashby, Greenhouse, Lever, Wellfound, Workable, RemoteFront
-
-## Dashboard TUI
-
-The built-in terminal dashboard lets you browse your pipeline visually:
+### 安裝
 
 ```bash
-cd dashboard
-go build -o career-dashboard .
-./career-dashboard --path ..
+# 1. Clone 專案
+git clone https://github.com/kennethhuang/career-ops-tw.git
+cd career-ops-tw
+
+# 2. 安裝依賴
+npm install
+
+# 3. 啟動 Claude Code
+claude
 ```
 
-Features: 6 filter tabs, 4 sort modes, grouped/flat view, lazy-loaded previews, inline status changes.
+### 第一次使用（Onboarding）
 
-## Project Structure
+Claude Code 啟動後會自動進入設定流程：
+
+**步驟 1：貼上你的履歷**
+- 直接貼上履歷內容
+- 或貼上 LinkedIn URL（AI 會自動擷取）
+- 或口述你的經歷，AI 會幫你草擬
+
+**步驟 2：填寫台灣設定**
+```yaml
+# config/profile.yml 範例
+name: "王小明"
+email: "ming@example.com"
+location: "台北市"
+timezone: "Asia/Taipei"
+
+target_roles:
+  - "資深軟體工程師"
+  - "AI 工程師"
+
+salary_range:
+  min: 80000    # NTD/月
+  max: 120000
+  currency: "NTD"
+  period: "month"
+
+language:
+  modes_dir: "modes/tw"   # ← 使用台灣語言模式
+```
+
+**步驟 3：開始使用**
+
+---
+
+## 📖 常用指令
+
+在 Claude Code 裡輸入以下指令：
+
+| 指令 | 功能 | 範例 |
+|------|------|------|
+| `/career-ops` | 顯示所有可用指令 | — |
+| `/career-ops evaluate` | 評估一個職缺 | 貼上 104 職缺網址 |
+| `/career-ops scan` | 掃描台灣職缺平台 | — |
+| `/career-ops pdf` | 產生 ATS 最佳化中文履歷 PDF | — |
+| `/career-ops tracker` | 查看投遞狀態總覽 | — |
+| `/career-ops interview-prep` | 生成面試準備資料 | 「幫我準備 Appier 的面試」 |
+| `/career-ops apply` | 投遞助手 | 貼上投遞網址 |
+| `/career-ops batch` | 批次處理多個職缺 | — |
+
+### 最簡單的用法
 
 ```
-career-ops/
-├── CLAUDE.md                    # Agent instructions
-├── cv.md                        # Your CV (create this)
-├── article-digest.md            # Your proof points (optional)
+貼上一個 104 的職缺網址 → AI 自動評分 + 產生履歷 + 建立追蹤
+```
+
+---
+
+## 🎯 評分維度（台灣版）
+
+台灣版的評分系統針對台灣求職市場調整：
+
+| 維度 | 說明 |
+|------|------|
+| 公司規模與穩定度 | 公司大小、資本額、營運狀況 |
+| 產業前景 | 產業成長性、市場趨勢 |
+| 薪資競爭力 | 與市場行情比較（NTD/月） |
+| 工作地點 | 通勤時間、遠端彈性 |
+| 技能匹配度 | JD 需求與你的技能重疊 |
+| 企業文化與 WLB | 加班狀況、特休制度、彈性上班 |
+| 升遷與成長空間 | 職涯發展路徑 |
+| 福利與總體酬勞 | 年終、分紅、股票、加班費 |
+
+**評分 ≥ 4.0/5 才建議投遞。**
+
+---
+
+## 📁 專案結構
+
+```
+career-ops-tw/
+├── modes/tw/                    # 🇹🇼 台灣語言模式
+│   ├── _shared.md               #    共用設定
+│   ├── oferta.md                #    職缺評估
+│   ├── apply.md                 #    投遞助手
+│   ├── pipeline.md              #    管線管理
+│   └── interview-prep.md        #    面試準備
 ├── config/
-│   └── profile.example.yml      # Template for your profile
-├── modes/                       # 14 skill modes
-│   ├── _shared.md               # Shared context (customize this)
-│   ├── oferta.md                # Single evaluation
-│   ├── pdf.md                   # PDF generation
-│   ├── scan.md                  # Portal scanner
-│   ├── batch.md                 # Batch processing
-│   └── ...
+│   └── profile.tw.example.yml   # 🇹🇼 台灣設定範例
 ├── templates/
-│   ├── cv-template.html         # ATS-optimized CV template
-│   ├── portals.example.yml      # Scanner config template
-│   └── states.yml               # Canonical statuses
-├── batch/
-│   ├── batch-prompt.md          # Self-contained worker prompt
-│   └── batch-runner.sh          # Orchestrator script
-├── dashboard/                   # Go TUI pipeline viewer
-├── data/                        # Your tracking data (gitignored)
-├── reports/                     # Evaluation reports (gitignored)
-├── output/                      # Generated PDFs (gitignored)
-├── fonts/                       # Space Grotesk + DM Sans
-├── docs/                        # Setup, customization, architecture
-└── examples/                    # Sample CV, report, proof points
+│   ├── cv-template.html         # 🇹🇼 中文履歷模板
+│   └── portals.example.yml      # 🇹🇰 台灣職缺來源
+├── CLAUDE.md                    # Claude Code 系統指令
+├── cv.md                        # 你的履歷（Markdown）
+├── data/
+│   ├── applications.md          # 投遞追蹤器
+│   └── pipeline.md              # 待處理職缺
+├── reports/                     # 評估報告
+└── interview-prep/              # 面試準備資料
 ```
 
-## Tech Stack
+---
 
-![Claude Code](https://img.shields.io/badge/Claude_Code-000?style=flat&logo=anthropic&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat&logo=go&logoColor=white)
-![Bubble Tea](https://img.shields.io/badge/Bubble_Tea-FF75B5?style=flat&logo=go&logoColor=white)
+## 🤝 貢獻
 
-- **Agent**: Claude Code with custom skills and modes
-- **PDF**: Playwright/Puppeteer + HTML template
-- **Scanner**: Playwright + Greenhouse API + WebSearch
-- **Dashboard**: Go + Bubble Tea + Lipgloss (Catppuccin Mocha theme)
-- **Data**: Markdown tables + YAML config + TSV batch files
+歡迎 PR！特別歡迎以下類型的貢獻：
 
-## Also Open Source
+- 新增更多台灣職缺來源
+- 改進中文履歷模板
+- 新增台灣產業專屬的面試準備內容
+- Bug 修復和體驗改善
 
-- **[cv-santiago](https://github.com/santifer/cv-santiago)** -- The portfolio website (santifer.io) with AI chatbot, LLMOps dashboard, and case studies. If you need a portfolio to showcase alongside your job search, fork it and make it yours.
+---
 
-## About the Author
+## 📄 授權
 
-I'm Santiago -- Head of Applied AI, former founder (built and sold a business that still runs with my name on it). I built career-ops to manage my own job search. It worked: I used it to land my current role.
+MIT License（跟原始專案相同）
 
-My portfolio and other open source projects → [santifer.io](https://santifer.io)
+---
 
-☕ [Buy me a coffee](https://buymeacoffee.com/santifer) if career-ops helped your job search.
+## 🙏 致謝
 
-## Star History
+- 原始專案：[santifer/career-ops](https://github.com/santifer/career-ops) by [Santiago](https://santifer.io)
+- Claude Code by [Anthropic](https://www.anthropic.com)
+- 台灣在地化：[Kenneth Huang](https://github.com/kennethhuang)
 
-<a href="https://www.star-history.com/?repos=santifer%2Fcareer-ops&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=santifer/career-ops&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=santifer/career-ops&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=santifer/career-ops&type=timeline&legend=top-left" />
- </picture>
-</a>
+---
 
-## Disclaimer
+## ⚠️ 重要聲明
 
-**career-ops is a local, open-source tool — NOT a hosted service.** By using this software, you acknowledge:
+**本工具設計用於提升求職品質，不是大量投遞。**
 
-1. **You control your data.** Your CV, contact info, and personal data stay on your machine and are sent directly to the AI provider you choose (Anthropic, OpenAI, etc.). We do not collect, store, or have access to any of your data.
-2. **You control the AI.** The default prompts instruct the AI not to auto-submit applications, but AI models can behave unpredictably. If you modify the prompts or use different models, you do so at your own risk. **Always review AI-generated content for accuracy before submitting.**
-3. **You comply with third-party ToS.** You must use this tool in accordance with the Terms of Service of the career portals you interact with (Greenhouse, Lever, Workday, LinkedIn, etc.). Do not use this tool to spam employers or overwhelm ATS systems.
-4. **No guarantees.** Evaluations are recommendations, not truth. AI models may hallucinate skills or experience. The authors are not liable for employment outcomes, rejected applications, account restrictions, or any other consequences.
+- ✅ 用 AI 篩選值得投遞的職缺
+- ✅ 用 AI 產生針對 JD 優化的履歷
+- ✅ 用 AI 追蹤投遞狀態
+- ❌ 不要用 AI 虛構經歷
+- ❌ 不要低於 4.0 分也亂投
+- ❌ 不要讓 AI 替你做決定
 
-See [LEGAL_DISCLAIMER.md](LEGAL_DISCLAIMER.md) for full details. This software is provided under the [MIT License](LICENSE) "as is", without warranty of any kind.
-
-## License
-
-MIT
-
-## Let's Connect
-
-[![Website](https://img.shields.io/badge/santifer.io-000?style=for-the-badge&logo=safari&logoColor=white)](https://santifer.io)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/santifer)
-[![X](https://img.shields.io/badge/X-000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/santifer)
-[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/8pRpHETxa4)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hi@santifer.io)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/santifer)
+**你的時間和招募者的時間都很珍貴。品質 > 數量。**
